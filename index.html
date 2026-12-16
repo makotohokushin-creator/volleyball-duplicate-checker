@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大会別 選手重複登録チェック Ver.0.20</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大会別 選手重複登録チェック Ver.0.21</title><style>
 :root{font-family:system-ui,'Yu Gothic',Meiryo,sans-serif;color:#1d2d42;background:#f3f6fb}*{box-sizing:border-box}body{margin:0}header{background:linear-gradient(110deg,#14345e,#1c608a);color:white;padding:23px max(22px,calc((100vw - 1150px)/2))}h1{font-size:23px;margin:0 0 5px}h2{font-size:18px;margin:0 0 14px}h3{font-size:15px;margin:0 0 10px}header p{margin:0;opacity:.85}main{max-width:1150px;margin:22px auto;padding:0 16px 40px}.panel{background:white;border:1px solid #e1e7ef;border-radius:13px;padding:20px;margin-bottom:16px;box-shadow:0 2px 10px #21395b0b}.flex{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:#f0f5fb;border-radius:10px;padding:13px}.stat strong{display:block;font-size:25px;color:#174b79}label{display:block;font-weight:700;font-size:13px;margin:8px 0 5px}input,select{font:inherit;padding:10px;border:1px solid #cbd6e2;border-radius:8px;background:white;max-width:100%}input[type=text],select{min-width:240px}button,.filebtn{display:inline-block;border:0;border-radius:8px;background:#14609b;color:white;font:inherit;font-weight:700;padding:10px 15px;cursor:pointer}.secondary{background:#e9f0f8;color:#17466e}.danger{background:#fff0f0;color:#a02727}.muted{font-size:13px;color:#627389}.note{padding:12px;background:#fff8e9;border-left:4px solid #e4a62c;border-radius:5px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th{background:#eaf1f8;text-align:left}th,td{padding:9px;border-bottom:1px solid #e5eaf1}tr:hover td{background:#f8fbfe}.tag{border-radius:20px;background:#fff0d6;color:#855000;padding:3px 9px;font-weight:700}.ok{background:#e2f4e8;color:#186a3a}.hidden{display:none}.small{font-size:12px}#message{margin:12px 0;white-space:pre-wrap}.error{color:#b51c27}.success{color:#187044}@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}.panel{padding:14px}header{padding:18px}}
 th.sortable{cursor:pointer;user-select:none;white-space:nowrap}th.sortable:hover{background:#d5e7f5}th.sortable:focus-visible{outline:2px solid #155b8c;outline-offset:-2px}th.sortable[aria-sort="ascending"],th.sortable[aria-sort="descending"]{background:#d4e9f9;color:#103b62}.jersey-cell{font-size:2rem!important;font-weight:800!important;white-space:nowrap;line-height:1.65;min-width:3.5em;text-align:center}
 /* Ver.0.14: readable roster */
@@ -18,7 +18,7 @@ th.sortable{cursor:pointer;user-select:none;white-space:nowrap}th.sortable:hover
 #roster td:not(:nth-child(3)){white-space:nowrap}
 #roster td.jersey-cell{min-width:0}
 
-/* Ver.0.20: smartphone-first compact roster, desktop remains unchanged */
+/* Ver.0.21: smartphone-first compact roster, desktop remains unchanged */
 #mobileNav,.mobile-roster-hint,#roster .mobile-roster-heading{display:none}
 #roster .mobile-player-cell{display:none}
 @media(max-width:750px){
@@ -63,7 +63,7 @@ th.sortable{cursor:pointer;user-select:none;white-space:nowrap}th.sortable:hover
  @media(max-width:390px){#roster .mobile-player-line,#roster .mobile-roster-heading{grid-template-columns:51px 19px minmax(57px,0.85fr) minmax(79px,1.25fr) 25px 28px 29px;gap:1px}#roster .mobile-date{font-size:8px}#roster .mobile-number{font-size:16px}#roster .mobile-pref-team .team{font-size:9px}}
 
 }
-/* Ver.0.20: mobile-only team name visibility; desktop column widths unchanged */
+/* Ver.0.21: mobile-only team name visibility; desktop column widths unchanged */
 @media(max-width:750px){
  #roster .mobile-player-line,#roster .mobile-roster-heading{grid-template-columns:57px 20px minmax(0,1.2fr) minmax(0,1fr) 25px 28px 31px;gap:2px}
  #roster td.mobile-player-cell{height:auto!important;min-height:39px!important;overflow:visible!important}
@@ -75,7 +75,34 @@ th.sortable{cursor:pointer;user-select:none;white-space:nowrap}th.sortable:hover
  #roster .mobile-player-line,#roster .mobile-roster-heading{grid-template-columns:51px 18px minmax(0,1.2fr) minmax(0,1fr) 23px 26px 29px;gap:1px}
  #roster .mobile-pref-team .team{font-size:9px;line-height:11px}
 }
-</style></head><body><header><h1>🏐 大会別 選手重複登録チェック</h1><p>全国バレーボール協議会 ｜ 独立型・管理者用スマホ・PC両対応 試作版 Ver.0.20</p></header><main>
+
+/* Ver.0.21: mobile roster shows complete player and team names; desktop untouched */
+@media (max-width:750px){
+ #roster .mobile-player-line,#roster .mobile-roster-heading{
+  grid-template-columns:49px 17px minmax(0,1.05fr) minmax(0,1.3fr) 25px 28px 31px!important;
+  gap:2px!important;
+ }
+ #roster .mobile-player-line{height:auto!important;min-height:37px!important;align-items:center}
+ #roster td.mobile-player-cell{height:auto!important;min-height:40px!important;padding:4px 0!important;overflow:visible!important}
+ #roster .mobile-date{font-size:8px!important;letter-spacing:-0.25px;line-height:11px}
+ #roster .mobile-index{font-size:9px}
+ #roster .mobile-pref-team .team{font-size:9px!important;line-height:12px!important;font-weight:700}
+ #roster .mobile-pref-team,#roster .mobile-fullname{min-width:0!important;overflow:visible!important}
+ #roster .mobile-pref-team span,#roster .mobile-fullname span{
+  display:block!important;white-space:normal!important;overflow:visible!important;
+  text-overflow:clip!important;overflow-wrap:anywhere!important;word-break:normal!important;
+ }
+ #roster .mobile-fullname .kana{font-size:8px!important;line-height:11px!important}
+ #roster .mobile-fullname .name{font-size:10px!important;line-height:13px!important}
+ #roster .mobile-number{white-space:nowrap}
+}
+@media (max-width:390px){
+ #roster .mobile-player-line,#roster .mobile-roster-heading{
+  grid-template-columns:45px 16px minmax(0,1.05fr) minmax(0,1.3fr) 23px 25px 29px!important;
+  gap:1px!important;
+ }
+}
+</style></head><body><header><h1>🏐 大会別 選手重複登録チェック</h1><p>全国バレーボール協議会 ｜ 独立型・管理者用スマホ・PC両対応 試作版 Ver.0.21</p></header><main>
 <nav id="mobileNav" aria-label="スマホ画面切替"><button type="button" data-tab="4">選手一覧</button><button type="button" data-tab="1">Excel取込</button><button type="button" data-tab="3">重複確認</button><button type="button" data-tab="5">バックアップ</button><button type="button" data-tab="0">大会設定</button><button type="button" data-tab="2">登録状況</button></nav>
 <div class="note">このシステムは既存の選手登録システムを変更しません。データはこのブラウザ内に保存されます。<b>実在選手の個人情報を扱う本番運用には、保存先・アクセス制御・保管期間等の整備が必要です。</b>まずはダミーデータで動作確認してください。バックアップは定期的にダウンロードしてください。</div>
 <section class="panel"><h2>① 大会を選択・作成</h2><div class="flex"><div><label>登録済み大会</label><select id="tournament"></select></div><div><label>新規大会名</label><input id="newName" type="text" placeholder="例：2026年東京都協議会冬季リーグ戦"></div><div><label>年度</label><input id="newYear" type="number" min="2000" max="2100" value="2026" style="width:110px;min-width:0"></div><div><label>開催開始日（必須）</label><input id="newStart" type="date" required></div><div><label>開催終了日（必須）</label><input id="newEnd" type="date" required></div><div style="align-self:end"><button id="create">大会を作成</button></div></div><p class="muted">同一大会の男子・女子は、必要に応じて大会名を分けて管理できます。別大会の同姓同名は重複登録として扱いません。</p><div style="margin-top:14px"><h3>登録済み大会の内容変更</h3><p class="muted">上の「登録済み大会」で選択した大会の情報を変更できます。登録済みのチーム・選手はそのまま残ります。</p><div class="flex"><div><label>大会名</label><input id="editName" type="text" placeholder="大会名"></div><div><label>年度</label><input id="editYear" type="number" min="2000" max="2100" style="width:110px;min-width:0"></div><div><label>開催開始日</label><input type="date" id="editStart"></div><div><label>開催終了日</label><input type="date" id="editEnd"></div><div style="align-self:end"><button class="secondary" id="saveDetails">大会内容を変更・保存</button></div></div></div><p class="muted" id="dateHelp">大会名・年度・開催日を編集できます。既存の選手登録は維持されます。</p></section>
