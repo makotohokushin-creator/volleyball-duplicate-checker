@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大会別 選手重複登録チェック Ver.0.23</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大会別 選手重複登録チェック Ver.0.24</title><style>
 :root{font-family:system-ui,'Yu Gothic',Meiryo,sans-serif;color:#1d2d42;background:#f3f6fb}*{box-sizing:border-box}body{margin:0}header{background:linear-gradient(110deg,#14345e,#1c608a);color:white;padding:23px max(22px,calc((100vw - 1150px)/2))}h1{font-size:23px;margin:0 0 5px}h2{font-size:18px;margin:0 0 14px}h3{font-size:15px;margin:0 0 10px}header p{margin:0;opacity:.85}main{max-width:1150px;margin:22px auto;padding:0 16px 40px}.panel{background:white;border:1px solid #e1e7ef;border-radius:13px;padding:20px;margin-bottom:16px;box-shadow:0 2px 10px #21395b0b}.flex{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:#f0f5fb;border-radius:10px;padding:13px}.stat strong{display:block;font-size:25px;color:#174b79}label{display:block;font-weight:700;font-size:13px;margin:8px 0 5px}input,select{font:inherit;padding:10px;border:1px solid #cbd6e2;border-radius:8px;background:white;max-width:100%}input[type=text],select{min-width:240px}button,.filebtn{display:inline-block;border:0;border-radius:8px;background:#14609b;color:white;font:inherit;font-weight:700;padding:10px 15px;cursor:pointer}.secondary{background:#e9f0f8;color:#17466e}.danger{background:#fff0f0;color:#a02727}.muted{font-size:13px;color:#627389}.note{padding:12px;background:#fff8e9;border-left:4px solid #e4a62c;border-radius:5px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}th{background:#eaf1f8;text-align:left}th,td{padding:9px;border-bottom:1px solid #e5eaf1}tr:hover td{background:#f8fbfe}.tag{border-radius:20px;background:#fff0d6;color:#855000;padding:3px 9px;font-weight:700}.ok{background:#e2f4e8;color:#186a3a}.hidden{display:none}.small{font-size:12px}#message{margin:12px 0;white-space:pre-wrap}.error{color:#b51c27}.success{color:#187044}@media(max-width:750px){.grid{grid-template-columns:repeat(2,1fr)}.panel{padding:14px}header{padding:18px}}
 th.sortable{cursor:pointer;user-select:none;white-space:nowrap}th.sortable:hover{background:#d5e7f5}th.sortable:focus-visible{outline:2px solid #155b8c;outline-offset:-2px}th.sortable[aria-sort="ascending"],th.sortable[aria-sort="descending"]{background:#d4e9f9;color:#103b62}.jersey-cell{font-size:2rem!important;font-weight:800!important;white-space:nowrap;line-height:1.65;min-width:3.5em;text-align:center}
 /* Ver.0.14: readable roster */
@@ -18,7 +18,7 @@ th.sortable{cursor:pointer;user-select:none;white-space:nowrap}th.sortable:hover
 #roster td:not(:nth-child(3)){white-space:nowrap}
 #roster td.jersey-cell{min-width:0}
 
-/* Ver.0.23: smartphone-first compact roster, desktop remains unchanged */
+/* Ver.0.24: smartphone-first compact roster, desktop remains unchanged */
 #mobileNav,.mobile-roster-hint,#roster .mobile-roster-heading{display:none}
 #roster .mobile-player-cell{display:none}
 @media(max-width:750px){
@@ -63,7 +63,7 @@ th.sortable{cursor:pointer;user-select:none;white-space:nowrap}th.sortable:hover
  @media(max-width:390px){#roster .mobile-player-line,#roster .mobile-roster-heading{grid-template-columns:51px 19px minmax(57px,0.85fr) minmax(79px,1.25fr) 25px 28px 29px;gap:1px}#roster .mobile-date{font-size:8px}#roster .mobile-number{font-size:16px}#roster .mobile-pref-team .team{font-size:9px}}
 
 }
-/* Ver.0.23: mobile-only team name visibility; desktop column widths unchanged */
+/* Ver.0.24: mobile-only team name visibility; desktop column widths unchanged */
 @media(max-width:750px){
  #roster .mobile-player-line,#roster .mobile-roster-heading{grid-template-columns:57px 20px minmax(0,1.2fr) minmax(0,1fr) 25px 28px 31px;gap:2px}
  #roster td.mobile-player-cell{height:auto!important;min-height:39px!important;overflow:visible!important}
@@ -76,7 +76,7 @@ th.sortable{cursor:pointer;user-select:none;white-space:nowrap}th.sortable:hover
  #roster .mobile-pref-team .team{font-size:9px;line-height:11px}
 }
 
-/* Ver.0.23: mobile roster shows complete player and team names; desktop untouched */
+/* Ver.0.24: mobile roster shows complete player and team names; desktop untouched */
 @media (max-width:750px){
  #roster .mobile-player-line,#roster .mobile-roster-heading{
   grid-template-columns:49px 17px minmax(0,1.05fr) minmax(0,1.3fr) 25px 28px 31px!important;
@@ -103,7 +103,7 @@ th.sortable{cursor:pointer;user-select:none;white-space:nowrap}th.sortable:hover
  }
 }
 
-/* Ver.0.23: mobile-only two-line age/height; prioritize readable full player names */
+/* Ver.0.24: mobile-only two-line age/height; prioritize readable full player names */
 @media(max-width:750px){
  #roster .mobile-player-line,#roster .mobile-roster-heading{
   grid-template-columns:47px 18px minmax(0,0.88fr) minmax(0,1.82fr) 34px 29px!important;
@@ -128,7 +128,7 @@ th.sortable{cursor:pointer;user-select:none;white-space:nowrap}th.sortable:hover
  #roster .mobile-pref-team .team{font-size:8.5px!important;line-height:10px!important}
 }
 
-/* Ver.0.23: smartphone-only balance; keep data and desktop behavior unchanged */
+/* Ver.0.24: smartphone-only balance; keep data and desktop behavior unchanged */
 @media(max-width:750px){
  /* Give team about two extra Japanese characters; shift player name slightly right. */
  #roster .mobile-player-line,#roster .mobile-roster-heading{
@@ -148,7 +148,32 @@ th.sortable{cursor:pointer;user-select:none;white-space:nowrap}th.sortable:hover
  }
  #roster .mobile-fullname .name{font-size:14px!important;line-height:17px!important}
 }
-</style></head><body><header><h1>🏐 大会別 選手重複登録チェック</h1><p>全国バレーボール協議会 ｜ 独立型・管理者用スマホ・PC両対応 試作版 Ver.0.23</p></header><main>
+
+/* Ver.0.24: read-only player detail on desktop and mobile */
+#roster tr.roster-detail-row{cursor:pointer}
+#roster tr.roster-detail-row:focus-visible{outline:2px solid #14609b;outline-offset:-2px}
+.player-detail-overlay[hidden]{display:none!important}
+.player-detail-overlay{position:fixed;inset:0;z-index:1000;background:rgba(15,29,47,.62);display:flex;align-items:center;justify-content:center;padding:14px}
+.player-detail-dialog{background:white;color:#1d2d42;border-radius:14px;width:min(100%,540px);max-height:calc(100dvh - 28px);overflow:auto;box-shadow:0 16px 48px #0b203a50;padding:22px}
+.player-detail-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:2px solid #d7e5f2;padding-bottom:12px;margin-bottom:16px}
+.player-detail-top h2{font-size:21px;margin:3px 0 0;color:#174b79}
+.player-detail-close{padding:7px 13px;font-size:17px}
+.player-detail-field{min-width:0}
+.player-detail-field dt{font-size:12px;color:#61738a;margin-bottom:4px}
+.player-detail-field dd{margin:0;font-size:17px;font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}
+.player-detail-name dd{font-size:23px;line-height:1.4}
+.player-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px 14px}
+.player-detail-grid .full{grid-column:1/-1}
+.player-detail-foot{font-size:12px;color:#65778b;border-top:1px solid #e1e8f0;margin-top:18px;padding-top:12px}
+body.player-detail-open{overflow:hidden}
+@media(max-width:750px){
+ .player-detail-dialog{padding:16px;border-radius:12px}
+ .player-detail-top h2{font-size:19px}
+ .player-detail-name dd{font-size:21px}
+ .player-detail-field dd{font-size:16px}
+}
+@media print{.player-detail-overlay{position:static;background:white;padding:0}.player-detail-dialog{box-shadow:none;max-height:none}.player-detail-close{display:none}}
+</style></head><body><header><h1>🏐 大会別 選手重複登録チェック</h1><p>全国バレーボール協議会 ｜ 独立型・管理者用スマホ・PC両対応 試作版 Ver.0.24</p></header><main>
 <nav id="mobileNav" aria-label="スマホ画面切替"><button type="button" data-tab="4">選手一覧</button><button type="button" data-tab="1">Excel取込</button><button type="button" data-tab="3">重複確認</button><button type="button" data-tab="5">バックアップ</button><button type="button" data-tab="0">大会設定</button><button type="button" data-tab="2">登録状況</button></nav>
 <div class="note">このシステムは既存の選手登録システムを変更しません。データはこのブラウザ内に保存されます。<b>実在選手の個人情報を扱う本番運用には、保存先・アクセス制御・保管期間等の整備が必要です。</b>まずはダミーデータで動作確認してください。バックアップは定期的にダウンロードしてください。</div>
 <section class="panel"><h2>① 大会を選択・作成</h2><div class="flex"><div><label>登録済み大会</label><select id="tournament"></select></div><div><label>新規大会名</label><input id="newName" type="text" placeholder="例：2026年東京都協議会冬季リーグ戦"></div><div><label>年度</label><input id="newYear" type="number" min="2000" max="2100" value="2026" style="width:110px;min-width:0"></div><div><label>開催開始日（必須）</label><input id="newStart" type="date" required></div><div><label>開催終了日（必須）</label><input id="newEnd" type="date" required></div><div style="align-self:end"><button id="create">大会を作成</button></div></div><p class="muted">同一大会の男子・女子は、必要に応じて大会名を分けて管理できます。別大会の同姓同名は重複登録として扱いません。</p><div style="margin-top:14px"><h3>登録済み大会の内容変更</h3><p class="muted">上の「登録済み大会」で選択した大会の情報を変更できます。登録済みのチーム・選手はそのまま残ります。</p><div class="flex"><div><label>大会名</label><input id="editName" type="text" placeholder="大会名"></div><div><label>年度</label><input id="editYear" type="number" min="2000" max="2100" style="width:110px;min-width:0"></div><div><label>開催開始日</label><input type="date" id="editStart"></div><div><label>開催終了日</label><input type="date" id="editEnd"></div><div style="align-self:end"><button class="secondary" id="saveDetails">大会内容を変更・保存</button></div></div></div><p class="muted" id="dateHelp">大会名・年度・開催日を編集できます。既存の選手登録は維持されます。</p></section>
@@ -174,7 +199,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 function isCaptainNumber(v){const raw=String(v??'').trim();return /[①-⑳㉑-㉟㊱-㊿❶-❿⓫-⓴]/u.test(raw)||(/[〇○◯]/u.test(raw)&&/[0-9０-９]/u.test(raw))}
 function renderTeamFilter(){const sel=$('teamFilter'),old=sel.value;const teams=selectedTeams().slice().sort((a,b)=>new Intl.Collator('ja').compare(a.name,b.name));sel.innerHTML='<option value="">すべてのチーム</option>'+teams.map(t=>'<option value="'+esc(t.id)+'">'+esc(t.name)+'</option>').join('');if(teams.some(t=>t.id===old))sel.value=old}
 function renderCaptainStatus(){const teams=selectedTeams(),ps=selectedPlayers(),missing=teams.filter(t=>!ps.some(p=>p.teamId===t.id&&isCaptainNumber(p.jerseyNumber))),multiple=teams.filter(t=>ps.filter(p=>p.teamId===t.id&&isCaptainNumber(p.jerseyNumber)).length>1);$('captainStatus').innerHTML='<b>キャプテン指定状況：</b>'+ (teams.length-missing.length)+' / '+teams.length+'チームが指定済み'+(missing.length?'<div class="missing">未指定（'+missing.length+'チーム）：'+missing.map(t=>esc(t.name)).join('、')+'</div>':'<div>未指定チームなし</div>')+(multiple.length?'<div class="missing">複数指定の可能性：'+multiple.map(t=>esc(t.name)).join('、')+'</div>':'')}
-let rosterSort={key:'team',direction:1};const rosterColumns=[['team','チーム名'],['pref','都道府県'],['last','姓'],['first','名'],['kLast','姓（カナ）'],['kFirst','名（カナ）'],['age','年齢'],['height','身長'],['jerseyNumber','背番号']];function rosterValue(p,key){return key==='team'?teamName(p):String(p[key]??'')}function formatImportedAt(v){if(!v)return '記録なし';let d=new Date(v);return Number.isNaN(d.getTime())?'記録なし':d.toLocaleString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})}function mobileImportDate(v){if(!v)return ['—','—'];const d=new Date(v);if(Number.isNaN(d.getTime()))return ['—','—'];const pad=n=>String(n).padStart(2,'0');return [d.getFullYear()+'/'+pad(d.getMonth()+1)+'/'+pad(d.getDate()),pad(d.getHours())+':'+pad(d.getMinutes())]}function renderRoster(ps){let q=norm($('filter').value),teamId=$('teamFilter').value,captainOnly=$('captainFilter').value==='captains';ps=ps.filter(p=>(!teamId||p.teamId===teamId)&&(!captainOnly||isCaptainNumber(p.jerseyNumber))&&norm([p.last,p.first,p.kLast,p.kFirst,teamName(p)].join('')).includes(q));const collator=new Intl.Collator('ja',{numeric:true,sensitivity:'base'});ps=[...ps].sort((a,b)=>{let av=rosterValue(a,rosterSort.key),bv=rosterValue(b,rosterSort.key);let c=rosterSort.key==='jerseyNumber'?compareJersey(av,bv):collator.compare(av,bv);if(!c&&rosterSort.key==='team'){let ak=db.teams.find(t=>t.id===a.teamId)?.kana||'',bk=db.teams.find(t=>t.id===b.teamId)?.kana||'';c=collator.compare(kana(ak),kana(bk));if(!c)c=compareJersey(a.jerseyNumber,b.jerseyNumber)}if(!c)c=collator.compare(teamName(a),teamName(b))||collator.compare(a.last+a.first,b.last+b.first);return c*rosterSort.direction});const head=rosterColumns.map(([key,label])=>{let active=rosterSort.key===key;let arrow=active?(rosterSort.direction===1?' ▲':' ▼'):' ⇅';let aria=active?(rosterSort.direction===1?'ascending':'descending'):'none';return '<th class="sortable" scope="col" tabindex="0" role="button" data-sort="'+key+'" aria-sort="'+aria+'" title="クリックで並べ替え">'+label+arrow+'</th>'}).join('');$('roster').innerHTML='<div class="mobile-roster-heading"><span>取込日時</span><span>No.</span><span>都道府県<br>チーム</span><span>フリガナ<br>氏名</span><span>年齢<br>身長</span><span>背番号</span></div><table><colgroup><col style="width:13%"><col style="width:4%"><col style="width:19%"><col style="width:8%"><col style="width:7%"><col style="width:7%"><col style="width:10%"><col style="width:10%"><col style="width:6%"><col style="width:6%"><col style="width:10%"></colgroup><thead><tr><th>取込日時</th><th>No.</th>'+head+'</tr></thead><tbody>'+ps.map((p,i)=>'<tr><td style="white-space:nowrap">'+esc(formatImportedAt(p.importedAt))+'</td><td>'+(i+1)+'</td><td>'+esc(teamName(p))+'</td><td>'+esc(p.pref)+'</td><td>'+esc(p.last)+'</td><td>'+esc(p.first)+'</td><td>'+esc(p.kLast)+'</td><td>'+esc(p.kFirst)+'</td><td>'+esc(p.age)+'</td><td>'+esc(p.height)+'</td><td class="jersey-cell">'+esc(p.jerseyNumber??'')+'</td><td class="mobile-player-cell"><div class="mobile-player-line"><span class="mobile-date"><span>'+esc(mobileImportDate(p.importedAt)[0])+'</span><span>'+esc(mobileImportDate(p.importedAt)[1])+'</span></span><span class="mobile-index">'+(i+1)+'</span><span class="mobile-pref-team"><span>'+esc(p.pref||'—')+'</span><span class="team" title="'+esc(teamName(p))+'">'+esc(teamName(p))+'</span></span><span class="mobile-fullname"><span class="kana">'+esc(p.kLast)+' '+esc(p.kFirst)+'</span><span class="name">'+esc(p.last)+' '+esc(p.first)+'</span></span><span class="mobile-age-height"><span>'+esc(p.age??'')+'</span><span>'+esc(p.height??'')+'</span></span><span class="mobile-number">'+esc(p.jerseyNumber??'')+'</span></div></td></tr>').join('')+'</tbody></table>';$('sortInfo').textContent='表示 '+ps.length+'名 ／ 並べ替え：'+(rosterColumns.find(x=>x[0]===rosterSort.key)?.[1]||'チーム名')+'（'+(rosterSort.direction===1?'昇順':'降順')+'）・列見出しをクリックで切替';$('roster').querySelectorAll('[data-sort]').forEach(th=>{const change=()=>{let key=th.dataset.sort;rosterSort=rosterSort.key===key?{key,direction:-rosterSort.direction}:{key,direction:1};renderRoster(selectedPlayers())};th.addEventListener('click',change);th.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();change()}})})}function download(filename,text,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([text],{type}));a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}function safe(s){return String(s).replace(/[\\/:*?"<>|]/g,'_').slice(0,65)}
+let rosterSort={key:'team',direction:1};const rosterColumns=[['team','チーム名'],['pref','都道府県'],['last','姓'],['first','名'],['kLast','姓（カナ）'],['kFirst','名（カナ）'],['age','年齢'],['height','身長'],['jerseyNumber','背番号']];function rosterValue(p,key){return key==='team'?teamName(p):String(p[key]??'')}function formatImportedAt(v){if(!v)return '記録なし';let d=new Date(v);return Number.isNaN(d.getTime())?'記録なし':d.toLocaleString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})}function mobileImportDate(v){if(!v)return ['—','—'];const d=new Date(v);if(Number.isNaN(d.getTime()))return ['—','—'];const pad=n=>String(n).padStart(2,'0');return [d.getFullYear()+'/'+pad(d.getMonth()+1)+'/'+pad(d.getDate()),pad(d.getHours())+':'+pad(d.getMinutes())]}function renderRoster(ps){let q=norm($('filter').value),teamId=$('teamFilter').value,captainOnly=$('captainFilter').value==='captains';ps=ps.filter(p=>(!teamId||p.teamId===teamId)&&(!captainOnly||isCaptainNumber(p.jerseyNumber))&&norm([p.last,p.first,p.kLast,p.kFirst,teamName(p)].join('')).includes(q));const collator=new Intl.Collator('ja',{numeric:true,sensitivity:'base'});ps=[...ps].sort((a,b)=>{let av=rosterValue(a,rosterSort.key),bv=rosterValue(b,rosterSort.key);let c=rosterSort.key==='jerseyNumber'?compareJersey(av,bv):collator.compare(av,bv);if(!c&&rosterSort.key==='team'){let ak=db.teams.find(t=>t.id===a.teamId)?.kana||'',bk=db.teams.find(t=>t.id===b.teamId)?.kana||'';c=collator.compare(kana(ak),kana(bk));if(!c)c=compareJersey(a.jerseyNumber,b.jerseyNumber)}if(!c)c=collator.compare(teamName(a),teamName(b))||collator.compare(a.last+a.first,b.last+b.first);return c*rosterSort.direction});const head=rosterColumns.map(([key,label])=>{let active=rosterSort.key===key;let arrow=active?(rosterSort.direction===1?' ▲':' ▼'):' ⇅';let aria=active?(rosterSort.direction===1?'ascending':'descending'):'none';return '<th class="sortable" scope="col" tabindex="0" role="button" data-sort="'+key+'" aria-sort="'+aria+'" title="クリックで並べ替え">'+label+arrow+'</th>'}).join('');$('roster').innerHTML='<div class="mobile-roster-heading"><span>取込日時</span><span>No.</span><span>都道府県<br>チーム</span><span>フリガナ<br>氏名</span><span>年齢<br>身長</span><span>背番号</span></div><table><colgroup><col style="width:13%"><col style="width:4%"><col style="width:19%"><col style="width:8%"><col style="width:7%"><col style="width:7%"><col style="width:10%"><col style="width:10%"><col style="width:6%"><col style="width:6%"><col style="width:10%"></colgroup><thead><tr><th>取込日時</th><th>No.</th>'+head+'</tr></thead><tbody>'+ps.map((p,i)=>'<tr class="roster-detail-row" tabindex="0" role="button" aria-label="選手登録情報を表示" data-player-id="'+esc(p.id)+'"><td style="white-space:nowrap">'+esc(formatImportedAt(p.importedAt))+'</td><td>'+(i+1)+'</td><td>'+esc(teamName(p))+'</td><td>'+esc(p.pref)+'</td><td>'+esc(p.last)+'</td><td>'+esc(p.first)+'</td><td>'+esc(p.kLast)+'</td><td>'+esc(p.kFirst)+'</td><td>'+esc(p.age)+'</td><td>'+esc(p.height)+'</td><td class="jersey-cell">'+esc(p.jerseyNumber??'')+'</td><td class="mobile-player-cell"><div class="mobile-player-line"><span class="mobile-date"><span>'+esc(mobileImportDate(p.importedAt)[0])+'</span><span>'+esc(mobileImportDate(p.importedAt)[1])+'</span></span><span class="mobile-index">'+(i+1)+'</span><span class="mobile-pref-team"><span>'+esc(p.pref||'—')+'</span><span class="team" title="'+esc(teamName(p))+'">'+esc(teamName(p))+'</span></span><span class="mobile-fullname"><span class="kana">'+esc(p.kLast)+' '+esc(p.kFirst)+'</span><span class="name">'+esc(p.last)+' '+esc(p.first)+'</span></span><span class="mobile-age-height"><span>'+esc(p.age??'')+'</span><span>'+esc(p.height??'')+'</span></span><span class="mobile-number">'+esc(p.jerseyNumber??'')+'</span></div></td></tr>').join('')+'</tbody></table>';$('sortInfo').textContent='表示 '+ps.length+'名 ／ 並べ替え：'+(rosterColumns.find(x=>x[0]===rosterSort.key)?.[1]||'チーム名')+'（'+(rosterSort.direction===1?'昇順':'降順')+'）・列見出しをクリックで切替';$('roster').querySelectorAll('[data-sort]').forEach(th=>{const change=()=>{let key=th.dataset.sort;rosterSort=rosterSort.key===key?{key,direction:-rosterSort.direction}:{key,direction:1};renderRoster(selectedPlayers())};th.addEventListener('click',change);th.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();change()}})})}function download(filename,text,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([text],{type}));a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}function safe(s){return String(s).replace(/[\\/:*?"<>|]/g,'_').slice(0,65)}
 // XLSX reader: bundled JSZip; sharedStrings and inline strings; workbook relationship resolution.
 async function parseWorkbook(file){let zip=await JSZip.loadAsync(file);const read=async p=>{let f=zip.file(p);if(!f)throw Error('Excel内部に '+p+' がありません');return new DOMParser().parseFromString(await f.async('string'),'application/xml')};let wb=await read('xl/workbook.xml'),rels=await read('xl/_rels/workbook.xml.rels');let sheets=[...wb.getElementsByTagName('*')].filter(x=>x.localName==='sheet'),target=sheets.find(x=>x.getAttribute('name').includes('選手照合用データ'));if(!target)throw Error('「選手照合用データ」シートが見つかりません');let rid=target.getAttribute('r:id')||target.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');let rel=[...rels.getElementsByTagName('*')].find(x=>x.localName==='Relationship'&&x.getAttribute('Id')===rid);if(!rel)throw Error('対象シートの参照先がありません');let path=rel.getAttribute('Target').replace(/^\//,'');if(!path.startsWith('xl/'))path='xl/'+path;path=path.replace(/\\/g,'/');let doc=await read(path),shared=[];if(zip.file('xl/sharedStrings.xml')){let sd=await read('xl/sharedStrings.xml');shared=[...sd.getElementsByTagName('*')].filter(x=>x.localName==='si').map(si=>[...si.children].filter(x=>x.localName==='t'||x.localName==='r').map(x=>x.localName==='t'?x.textContent:[...x.children].filter(y=>y.localName==='t').map(y=>y.textContent).join('')).join(''))}let rows=[];for(let r of [...doc.getElementsByTagName('*')].filter(x=>x.localName==='row')){let vals={};for(let c of [...r.children].filter(x=>x.localName==='c')){let col=(c.getAttribute('r')||'').match(/^[A-Z]+/)?.[0],v=[...c.children].find(x=>x.localName==='v'),inline=[...c.children].find(x=>x.localName==='is');let value=c.getAttribute('t')==='s'?shared[Number(v?.textContent)]:(inline?[...inline.getElementsByTagName('*')].filter(x=>x.localName==='t').map(x=>x.textContent).join(''):v?.textContent||'');vals[col]=value}rows.push(vals)}let headers=rows.find(r=>norm(r.A)==='チーム名'&&norm(r.C)==='姓');if(!headers)throw Error('照合シートの列構成が想定と異なります');let players=rows.filter(r=>r!==headers&&norm(r.C)&&norm(r.D)&&norm(r.C)!=='0'&&norm(r.D)!=='0').map(r=>({teamName:String(r.A||'').trim(),pref:String(r.B||'').trim(),last:String(r.C||'').trim(),first:String(r.D||'').trim(),kLast:String(r.E||'').trim(),kFirst:String(r.F||'').trim(),age:r.G||'',height:r.H||''}));if(!players.length)throw Error('有効な選手データがありません');
 let appSheet=sheets.find(x=>x.getAttribute('name')==='申込書');
@@ -215,4 +240,71 @@ redraw(); </script><script>
  nav.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(Number(b.dataset.tab))));
  switchTab(4);
 })();
-</script></body></html>
+</script>
+<div id="playerDetailOverlay" class="player-detail-overlay" hidden>
+ <section class="player-detail-dialog" role="dialog" aria-modal="true" aria-labelledby="playerDetailTitle">
+  <div class="player-detail-top"><div><div style="font-size:12px;color:#61738a">全国バレーボール協議会／大会別選手重複登録チェック</div><h2 id="playerDetailTitle">選手登録情報</h2></div><button type="button" id="playerDetailClose" class="secondary player-detail-close" aria-label="詳細を閉じる">×</button></div>
+  <dl class="player-detail-grid" id="playerDetailFields"></dl>
+  <div class="player-detail-foot" id="playerDetailFoot"></div>
+ </section>
+</div>
+
+<script>
+/* Ver.0.24: detail viewer; no writes to db or localStorage */
+(function(){
+ const roster=document.getElementById('roster');
+ const overlay=document.getElementById('playerDetailOverlay');
+ const fields=document.getElementById('playerDetailFields');
+ const foot=document.getElementById('playerDetailFoot');
+ const close=document.getElementById('playerDetailClose');
+ let returnFocus=null;
+ function field(label,value,classes=''){
+  const wrap=document.createElement('div');wrap.className='player-detail-field '+classes;
+  const dt=document.createElement('dt');dt.textContent=label;
+  const dd=document.createElement('dd');dd.textContent=String(value??'')||'—';
+  wrap.append(dt,dd);fields.append(wrap);
+ }
+ function openDetail(id){
+  const p=db.players.find(x=>String(x.id)===String(id));
+  if(!p)return;
+  fields.replaceChildren();
+  const team=db.teams.find(t=>t.id===p.teamId);
+  const tournament=db.tournaments.find(t=>t.id===p.tournamentId);
+  field('氏名（全文）',[p.last,p.first].filter(Boolean).join(' '),'full player-detail-name');
+  field('フリガナ（全文）',[p.kLast,p.kFirst].filter(Boolean).join(' '),'full');
+  field('都道府県',p.pref||team?.pref);
+  field('チーム名（全文）',team?.name,'full');
+  field('年齢',p.age===''?'—':p.age);
+  field('身長',p.height===''?'—':p.height);
+  field('背番号',p.jerseyNumber);
+  field('キャプテン',isCaptainNumber(p.jerseyNumber)?'指定あり':'指定なし');
+  field('大会名',tournament?.name,'full');
+  foot.textContent='取込日時：'+formatImportedAt(p.importedAt)+' ／ この画面は保存済み情報の閲覧用です（登録承認証明ではありません）。';
+  returnFocus=document.activeElement;
+  overlay.hidden=false;document.body.classList.add('player-detail-open');close.focus();
+ }
+ function hideDetail(){
+  overlay.hidden=true;document.body.classList.remove('player-detail-open');
+  if(returnFocus&&returnFocus.isConnected)returnFocus.focus();
+ }
+ roster.addEventListener('click',e=>{
+  const row=e.target.closest('tr[data-player-id]');
+  if(row&&roster.contains(row))openDetail(row.dataset.playerId);
+ });
+ roster.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('tr[data-player-id]')){
+   e.preventDefault();openDetail(e.target.dataset.playerId);
+  }
+ });
+ close.addEventListener('click',hideDetail);
+ overlay.addEventListener('click',e=>{if(e.target===overlay)hideDetail()});
+ document.addEventListener('keydown',e=>{
+  if(overlay.hidden)return;
+  if(e.key==='Escape'){e.preventDefault();hideDetail()}
+  if(e.key==='Tab'){
+   e.preventDefault();close.focus();
+  }
+ });
+})();
+</script>
+</body></html>
